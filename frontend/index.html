@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yargıtay Scraper</title>
+    <meta name="description" content="Advanced data extraction engine for Yargıtay legal documents.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Global Header Placeholder -->
+    <div id="global-header-container"></div>
+
+    <div class="container glass-panel">
+        <header style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div class="logo" style="justify-content: flex-start;">
+                    <h1>Yargıtay Scraper</h1>
+                </div>
+                <p class="subtitle" style="text-align: left;">Search, Scrape, and Curate Case Files</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end;">
+                <a href="ai_engine.html" class="btn primary-btn" style="padding: 8px 16px; font-size: 0.9rem;">
+                    AI Engine <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="about.html" class="btn neutral-btn" style="padding: 6px 12px; font-size: 0.8rem;">
+                    <i class="fas fa-info-circle"></i> About / License
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <div id="remote-control-panel" class="search-section">
+                <!-- Input Bar | Start Search -->
+                <div style="display: flex; gap: 10px; align-items: stretch;">
+                    <div class="input-group" style="flex: 1;">
+                        <input type="text" id="search-term" placeholder="Enter keywords (e.g., Ven trombozu)" required>
+                    </div>
+                    <button type="button" id="btn-start" class="btn primary-btn" style="min-width: 140px;">
+                        <span><i class="fas fa-play"></i> Search</span>
+                    </button>
+                </div>
+
+                <!-- Scrape Page Loop | Quit -->
+                <div style="display: flex; gap: 10px; justify-content: stretch;">
+                    <div
+                        style="display: flex; flex: 2; background: rgba(15, 23, 42, 0.8); border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border);">
+                        <input type="number" id="pages-to-scrape" min="1" max="5" value="1"
+                            style="width: 60px; text-align: center; border: none; outline: none; border-radius: 0; background: transparent; border-right: 1px solid var(--glass-border); font-weight: bold; color: white;"
+                            title="Pages to loop (Max 5)">
+                        <button type="button" id="btn-scrape" class="btn success-btn"
+                            style="flex: 1; border-radius: 0; padding: 10px; box-shadow: none;">
+                            <span><i class="fas fa-crosshairs"></i> Scrape Loop</span>
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-quit" class="btn danger-btn" style="flex: 1; padding: 10px;" disabled>
+                        <span><i class="fas fa-stop-circle"></i> Quit Loop</span>
+                    </button>
+                </div>
+
+                <!-- Prev | Next -->
+                <div style="display: flex; gap: 10px; justify-content: stretch;">
+                    <button type="button" id="btn-prev" class="btn neutral-btn" style="flex: 1; padding: 10px;">
+                        <span><i class="fas fa-arrow-left"></i> Prev Page</span>
+                    </button>
+                    <button type="button" id="btn-next" class="btn warning-btn"
+                        style="flex: 1; padding: 10px; box-shadow: none;">
+                        <span>Next Page <i class="fas fa-arrow-right"></i></span>
+                    </button>
+                </div>
+
+                <!-- Curate Specific Row -->
+                <div
+                    style="display: flex; gap: 10px; justify-content: stretch; align-items: center; margin-top: 5px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <span style="font-size: 0.85rem; color: var(--text-muted); flex: 1;">Failed Article? Curate By Table
+                        ID:</span>
+                    <div
+                        style="display: flex; flex: 1.5; background: rgba(15, 23, 42, 0.8); border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border);">
+                        <input type="text" id="curate-idx" placeholder="Enter Row (1-10) or ID (e.g. 18)"
+                            style="width: 100%; border: none; outline: none; border-radius: 0; background: transparent; padding: 10px; color: white;">
+                        <button type="button" id="btn-curate" class="btn primary-btn"
+                            style="border-radius: 0; padding: 10px; box-shadow: none; background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <span><i class="fas fa-tools"></i> Curate</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="resume-info" style="margin-top: 5px; text-align: center; font-size: 0.85rem; color: #94a3b8;">
+                    Browser will open physically and stay parked. You can manually intervene between clicks!</p>
+            </div>
+
+            <div id="error-msg" class="error-msg hidden"></div>
+
+            <div id="status-section" class="status-section hidden fade-in">
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass-card" style="grid-column: span 2;">
+                        <h3>Status</h3>
+                        <p id="status-text" class="status-text glow">Initializing...</p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h3>Scraped</h3>
+                        <p id="scraped-count" class="counter">0 <span class="dim" style="font-size: 0.8rem;">/ 0</span>
+                        </p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h3>Last ID</h3>
+                        <p id="last-scraped-id" class="status-text"
+                            style="color: #66d9ef; font-weight: bold; word-break: break-all;">None</p>
+                    </div>
+                    <div class="stat-card glass-card" id="failed-articles-card"
+                        style="grid-column: 1 / -1; display: none; background: rgba(239, 68, 68, 0.05); border-color: rgba(239, 68, 68, 0.2);">
+                        <h3><i class="fas fa-exclamation-triangle" style="color: #ef4444;"></i> Unsuccessfully Curated
+                            Articles</h3>
+                        <p id="failed-articles-list"
+                            style="color: #fca5a5; font-weight: 500; margin-top: 5px; font-size: 0.9rem;">None</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="database-manager glass-card" style="margin-top: 2.5rem;">
+                <div class="db-header">
+                    <h3><i class="fas fa-database" style="color: #3b82f6;"></i> Database Manager</h3>
+                    <button id="refresh-db-btn" class="icon-btn" title="Refresh Database">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <p class="db-desc">Review your standardized search terms. Download JSON for AI or CSV to inspect
+                    structure.</p>
+                <div id="db-list" class="db-list">
+                    <!-- Dynamic database items will appear here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script to inject the global header -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const headerHTML = `
+                <div class="global-header">
+                    <div class="global-header-left">
+                        <i class="fas fa-code" style="color: #3b82f6;"></i> 
+                        <span>Maintained and Developed by: <strong>Amir Seid</strong></span>
+                    </div>
+                    <div class="global-header-right">
+                        <a href="https://www.linkedin.com/in/amir1997" target="_blank" class="global-header-icon" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:amirseid1997@gmail.com" class="global-header-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('global-header-container').innerHTML = headerHTML;
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

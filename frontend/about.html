@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Yargıtay Scraper & AI Engine</title>
+    <meta name="description" content="Information about the developer and licensing of the Yargıtay Scraper tool.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .about-card {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            margin-top: 20px;
+        }
+        .about-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .about-header i {
+            font-size: 48px;
+            color: #8b5cf6;
+            margin-bottom: 15px;
+        }
+        .developer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .social-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        .social-link i {
+            width: 20px;
+            color: var(--text-muted);
+        }
+        .license-section {
+            background: rgba(245, 158, 11, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--warning);
+        }
+        .license-section h3 {
+            color: var(--warning);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .license-section ul {
+            margin-top: 10px;
+            padding-left: 20px;
+            color: var(--text-main);
+        }
+        .license-section li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Global Header Placeholder -->
+    <div id="global-header-container"></div>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="about-card">
+            <div class="about-header">
+                <i class="fas fa-info-circle"></i>
+                <h1>About This Tool</h1>
+                <p class="dim" style="font-size: 1.1rem;">Yargıtay Scraper & AI Data Structuring Engine</p>
+            </div>
+
+            <div class="developer-info">
+                <h3 style="margin: 0; color: #fff;">Developed and Maintained by</h3>
+                <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">Amir Seid <span style="font-weight: 400; color: var(--text-muted);">- Medical Student, Gaziantep University</span></p>
+                
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 5px;">
+                    <a href="https://www.linkedin.com/in/amir1997" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i> amirseid1997
+                    </a>
+                    <a href="https://instagram.com/amirseid1997" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i> amirseid1997
+                    </a>
+                    <a href="mailto:amirseid1997@gmail.com" class="social-link">
+                        <i class="fas fa-envelope"></i> amirseid1997@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="license-section">
+                <h3><i class="fas fa-balance-scale"></i> License & Usage Policy</h3>
+                <p style="color: var(--text-main); opacity: 0.9;">This program is designed to speed up researchers' work in the university and is licensed to be used only for research purposes. Any usage or distribution outside the university or the medical department is against the permission of the developer and this license.</p>
+                
+                <ul>
+                    <li><strong>University Use:</strong> Please keep the use of this tool within our university research circle.</li>
+                    <li><strong>Collaboration & Authorship:</strong> Since this software provides help for data collection, I'd like to be included as a co-author on any papers or presentations that result from its use.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="index.html" class="btn primary-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-home"></i> Back to Scraper
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to inject the global header -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const headerHTML = `
+                <div class="global-header">
+                    <div class="global-header-left">
+                        <i class="fas fa-code" style="color: var(--primary);"></i> 
+                        <span>Maintained and Developed by: <strong>Amir Seid</strong></span>
+                    </div>
+                    <div class="global-header-right">
+                        <a href="https://www.linkedin.com/in/amir1997" target="_blank" class="global-header-icon" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:amirseid1997@gmail.com" class="global-header-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('global-header-container').innerHTML = headerHTML;
+        });
+    </script>
+</body>
+</html>
