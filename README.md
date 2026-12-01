@@ -1,6 +1,6 @@
 # Yargıtay Decision Scraper and Extraction Tool
 
-I have left the executable program in my google drive: [link](https://drive.google.com/file/d/1GvKepAlJD3LNUQQwH4KtmjKwLmPDmLqb/view?usp=sharing)
+I have left the executable program in my google drive: [link](https://drive.google.com/drive/folders/1-kt2VM5cDdT4V6IhDESHYnkmCfoaDt4E?usp=sharing)
 
 > **Archived project.** Submitted and no longer maintained. The Yargıtay website has changed since then.
 
