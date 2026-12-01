@@ -1,5 +1,7 @@
 # Yargıtay Decision Scraper and Extraction Tool
 
+I have left the executable program in my google drive: [link](https://drive.google.com/drive/folders/1-kt2VM5cDdT4V6IhDESHYnkmCfoaDt4E?usp=drive_link)
+
 > **Archived project.** Submitted and no longer maintained. The Yargıtay website has changed since then.
 
 An application for collecting court decisions from the Yargıtay (Turkish Court of Cassation) search site, extracting structured information with Gemini and exporting it to Excel.
