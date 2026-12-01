@@ -35,7 +35,7 @@ The recovered source may differ from the original and has not been run as a comp
 - AI results are matched to cases by position, so a skipped or reordered result can mislabel a case.
 - If the database file cannot be read, it is treated as empty, and a later save can overwrite it.
 - Page navigation can report success even if the page did not change.
-- The API has no authentication and allows requests from any origin. Running `main.py` directly listens on all network interfaces. Do not expose it to a network.
+
 
 ## Data
 No collected court decisions or API keys should be included in this repository.
